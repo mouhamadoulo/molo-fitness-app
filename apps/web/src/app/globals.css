@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+/* === MOLO Design Tokens — "Volt Athletics" (Sport-tech dark) === */
+:root {
+  /* Backgrounds */
+  --bg: #07090d;
+  --bg-2: #0c1118;
+  --bg-3: #121823;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --surface-3: rgba(255, 255, 255, 0.09);
+  --surface-strong: rgba(15, 22, 33, 0.78);
+
+  /* Text */
+  --ink: #f3f6fa;
+  --ink-soft: #d6dde7;
+  --fg: #e9edf3;
+  --fg-muted: #8b96a8;
+  --fg-dim: #5b6679;
+
+  /* Lines */
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-vivid: rgba(255, 255, 255, 0.28);
+
+  /* Accents */
+  --lime: #c6f432;
+  --lime-soft: rgba(198, 244, 50, 0.14);
+  --volt: #ff6a1a;
+  --volt-soft: rgba(255, 106, 26, 0.16);
+  --cobalt: #6691ff;
+  --cobalt-soft: rgba(102, 145, 255, 0.16);
+  --grass: #22d67a;
+  --grass-soft: rgba(34, 214, 122, 0.16);
+  --plum: #b97cff;
+  --sun: #ffd43b;
+
+  /* Aliases kept for backward compat with existing classes */
+  --tang: var(--volt);
+  --tang-soft: var(--volt-soft);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-strong: var(--surface-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-vivid: var(--line-vivid);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-lime: var(--lime);
+  --color-lime-soft: var(--lime-soft);
+  --color-volt: var(--volt);
+  --color-volt-soft: var(--volt-soft);
+  --color-tang: var(--volt);
+  --color-tang-soft: var(--volt-soft);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-grass: var(--grass);
+  --color-grass-soft: var(--grass-soft);
+  --color-plum: var(--plum);
+  --color-sun: var(--sun);
+
+  --font-display: var(--font-space), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+  position: relative;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(198, 244, 50, 0.06), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(102, 145, 255, 0.07), transparent 60%),
+    radial-gradient(700px 500px at 110% 60%, rgba(255, 106, 26, 0.05), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Subtle grain — keeps texture in dark mode */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Font utilities */
+.font-display {
+  font-family: var(--font-space), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.font-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+.font-sans {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Glass card */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.glass-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* Neon glow */
+.glow-lime {
+  box-shadow:
+    0 0 0 1px rgba(198, 244, 50, 0.4),
+    0 8px 30px -6px rgba(198, 244, 50, 0.45);
+}
+.glow-volt {
+  box-shadow:
+    0 0 0 1px rgba(255, 106, 26, 0.45),
+    0 10px 30px -6px rgba(255, 106, 26, 0.45);
+}
+.glow-cobalt {
+  box-shadow: 0 0 0 1px rgba(102, 145, 255, 0.45), 0 8px 30px -8px rgba(102, 145, 255, 0.4);
+}
+
+/* Text gradient */
+.text-gradient-lime {
+  background: linear-gradient(95deg, #d8ff5a 0%, #c6f432 60%, #9bc926 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animations */
+@keyframes molo-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(198, 244, 50, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(198, 244, 50, 0);
+  }
+}
+@keyframes molo-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes molo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes molo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
